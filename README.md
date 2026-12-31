@@ -104,6 +104,8 @@ The 3D render uses a Bourns SRR1260 model as a stand-in for L1/L2: KiCad 10 no l
 
 ## Thermal FEM (COMSOL)
 
+Full thermal FEM write-up, alongside my other COMSOL work: [COMSOL-Simulations](https://github.com/IKGB105/COMSOL-Simulations/tree/main/thermal-fem/lm2596-buck-converter).
+
 In [`fem/`](fem/) — *Heat Transfer in Solids*, natural convection, 25 °C ambient, no heatsink. PCB geometry
 exported from the KiCad design to STEP; heat sources are **datasheet-derived analytical loss estimates**
 (Vsat/Vf scaled from their 3 A datasheet values, assumed 100 ns switching transition) — not measured or
