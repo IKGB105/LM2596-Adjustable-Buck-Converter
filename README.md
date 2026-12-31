@@ -1,3 +1,14 @@
+<p align="center">
+  <img src="docs/figures/banner.jpg" alt="LM2596 buck converter" width="100%">
+</p>
+
+<p align="center">
+  <a href="https://github.com/IKGB105/LM2596-Adjustable-Buck-Converter/actions/workflows/kicad-checks.yml"><img src="https://github.com/IKGB105/LM2596-Adjustable-Buck-Converter/actions/workflows/kicad-checks.yml/badge.svg" alt="KiCad ERC/DRC"></a>
+  <img src="https://img.shields.io/badge/KiCad-10.0-314cb0" alt="KiCad 10">
+  <img src="https://img.shields.io/badge/thermal-COMSOL%20FEM-e07b16" alt="COMSOL">
+  <img src="https://img.shields.io/badge/license-MIT-555" alt="MIT">
+</p>
+
 # Adjustable Buck Converter (LM2596)
 
 Adjustable step-down (buck) power supply based on the LM2596S-ADJ, documented as an honest engineering
@@ -19,8 +30,8 @@ multiphase VRM work.
 
 <table>
 <tr>
-<td><img src="docs/figures/schematic.png" width="280" alt="KiCad schematic"><br><sub>KiCad — schematic</sub></td>
-<td><img src="docs/figures/pcb_3d.png" width="280" alt="KiCad PCB 3D render"><br><sub>KiCad — PCB 3D render</sub></td>
+<td><img src="docs/figures/schematic.svg" width="280" alt="KiCad schematic"><br><sub>KiCad — schematic</sub></td>
+<td><img src="docs/figures/render_3d.png" width="280" alt="KiCad PCB 3D render"><br><sub>KiCad — raytraced 3D render</sub></td>
 <td><img src="fem/figuras/temperatura_3D_12V_2V_05A.png" width="280" alt="COMSOL thermal simulation result"><br><sub>COMSOL — thermal result (12 V → 2 V, 0.5 A)</sub></td>
 </tr>
 </table>
@@ -39,6 +50,7 @@ multiphase VRM work.
 ```
 docs/         LaTeX report (lm2596_buck.tex) + figures
 LM259/        KiCad project — schematic + PCB, ERC/DRC clean
+fabrication/  Gerber + drill zip and BOM, ready for a fab house
 fem/          COMSOL thermal FEM: exported STEP geometry, result CSVs, figures, model-generation scripts
 ```
 
@@ -71,6 +83,24 @@ full in the report:
   as possible" instinct that would have been wrong for the current-carrying nets.
 - Bottom-layer solid ground pour, stitched with vias (not via-in-pad, to avoid a solder-wicking risk);
   U1's exposed thermal pad gets 9 vias in a 3×3 grid.
+
+![Top view of the layout](docs/figures/render_top.png)
+
+### Fabrication
+
+- [`fabrication/LM259-gerbers.zip`](fabrication/LM259-gerbers.zip): Gerbers (copper, mask, silkscreen, edge cuts), Excellon drill files and the Gerber job file.
+- [`fabrication/LM259-BOM.csv`](fabrication/LM259-BOM.csv): bill of materials grouped by value.
+
+### Design checks
+
+A GitHub Actions workflow ([`kicad-checks.yml`](.github/workflows/kicad-checks.yml)) runs KiCad 10 ERC and DRC (with schematic parity) on every push. To run the same checks locally:
+
+```sh
+kicad-cli sch erc --severity-error --exit-code-violations LM259/LM259.kicad_sch
+kicad-cli pcb drc --schematic-parity --refill-zones --severity-error --exit-code-violations LM259/LM259.kicad_pcb
+```
+
+The 3D render uses a Bourns SRR1260 model as a stand-in for L1/L2: KiCad 10 no longer ships the generic 12 × 12 mm inductor model the footprint pointed to.
 
 ## Thermal FEM (COMSOL)
 

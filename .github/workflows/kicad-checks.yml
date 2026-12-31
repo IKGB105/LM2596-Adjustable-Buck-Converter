@@ -1,0 +1,46 @@
+name: KiCad ERC / DRC
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    container:
+      image: kicad/kicad:10.0.9
+      options: --user root
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: LM2596 buck converter
+            pcb: "LM259/LM259.kicad_pcb"
+            sch: "LM259/LM259.kicad_sch"
+    name: ${{ matrix.name }}
+    env:
+      HOME: /root
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: ERC (schematic)
+        if: matrix.sch != ''
+        run: |
+          kicad-cli sch erc --severity-error --exit-code-violations \
+            -o erc.rpt "${{ matrix.sch }}" || { cat erc.rpt; exit 1; }
+          cat erc.rpt
+
+      - name: DRC (layout, with schematic parity)
+        if: matrix.sch != ''
+        run: |
+          kicad-cli pcb drc --schematic-parity --refill-zones --severity-error --exit-code-violations \
+            -o drc.rpt "${{ matrix.pcb }}" || { cat drc.rpt; exit 1; }
+          cat drc.rpt
+
+      - name: DRC (layout only)
+        if: matrix.sch == ''
+        run: |
+          kicad-cli pcb drc --refill-zones --severity-error --exit-code-violations \
+            -o drc.rpt "${{ matrix.pcb }}" || { cat drc.rpt; exit 1; }
+          cat drc.rpt
