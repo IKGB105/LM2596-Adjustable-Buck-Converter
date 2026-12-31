@@ -88,7 +88,7 @@ full in the report:
 
 ### Fabrication
 
-- [`fabrication/LM259-gerbers.zip`](fabrication/LM259-gerbers.zip): Gerbers (copper, mask, silkscreen, edge cuts), Excellon drill files and the Gerber job file.
+- [`fabrication/LM259-gerbers.zip`](fabrication/LM259-gerbers.zip): Gerbers (copper, mask, paste, silkscreen, edge cuts), Excellon drill files and the Gerber job file.
 - [`fabrication/LM259-BOM.csv`](fabrication/LM259-BOM.csv): bill of materials grouped by value.
 
 ### Design checks
